@@ -385,7 +385,11 @@ func (p *nvpci) getNvidiaDeviceByPciBusID(address string, cache map[string]*Nvid
 		}
 	}
 
-	pciDB := pciids.NewDB()
+	var opts []pciids.Option
+	if p.pcidbPath != "" {
+		opts = append(opts, pciids.WithFilePath(p.pcidbPath))
+	}
+	pciDB := pciids.NewDB(opts...)
 
 	deviceName, err := pciDB.GetDeviceName(uint16(vendorID), uint16(deviceID))
 	if err != nil {
